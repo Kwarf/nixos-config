@@ -49,6 +49,8 @@ in
 
   environment.systemPackages = [
     pkgs.dotter
+    pkgs.e2fsprogs
+    pkgs.ffmpeg
     pkgs.neovim
   ];
 }
