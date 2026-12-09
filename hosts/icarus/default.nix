@@ -13,6 +13,7 @@
     ../../modules/locale.nix
     ../../modules/nextdns.nix
     ../../modules/nts.nix
+    ../../modules/pi.nix
     ../../modules/preservation.nix
     ../../modules/scripts.nix
     ../../modules/secrets.nix
