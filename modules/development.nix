@@ -13,6 +13,7 @@
 
   environment.systemPackages = [
     pkgs.podman-compose
+    pkgs.python3
     pkgs.vscode
   ];
 }
