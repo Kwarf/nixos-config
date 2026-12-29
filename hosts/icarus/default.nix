@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [
     ./disko.nix
@@ -33,6 +33,21 @@
     enable = true;
     interface = "wlp2s0";
   };
+
+  # linux-firmware 20261224 broke the QCNFA765 (WCN6855 hw2.1): ath11k times out with -110.
+  # Keeps the 20261124 build (3.6510.41) of amss.bin, drop once a fixed release lands.
+  # The first package in hardware.firmware wins on collisions, hence mkBefore.
+  # Upstream report: https://bugzilla.kernel.org/show_bug.cgi?id=222492
+  hardware.firmware = lib.mkBefore [
+    (pkgs.runCommand "wcn6855-hw2.1-amss-20261124" { } ''
+      install -Dm444 ${
+        pkgs.fetchurl {
+          url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/plain/ath11k/WCN6855/hw2.0/amss.bin?id=20261124";
+          hash = "sha256-4Ssj3cS40tKhCmUaXW/c0A9g/K6ITSz12tF2JyEfzf0=";
+        }
+      } $out/lib/firmware/ath11k/WCN6855/hw2.1/amss.bin
+    '')
+  ];
 
   boot.zswap.enable = true;
 
